@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostila JavaScript Básico - 10 Dias</title>
+    <!-- Carrega o Tailwind CSS para estilos modernos e responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter (padrão do Canvas) */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+        }
+        /* Estilo para destacar os blocos de código */
+        pre {
+            background-color: #1e293b; /* Fundo azul-escuro */
+            color: #f8fafc; /* Texto branco (será sobrescrito pelos spans coloridos) */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+        /* Estilo para links (usados no índice) */
+        .index-link:hover {
+            color: #2563eb; /* Azul ao passar o mouse */
+            text-decoration: underline;
+        }
+        /* Cores de sintaxe personalizadas (tailwind) */
+        .kw { color: #60a5fa; } /* Keyword: sky-400 */
+        .cm { color: #94a3b8; } /* Comment: slate-400 */
+        .str { color: #34d399; } /* String: emerald-400 */
+        .tag { color: #f472b6; } /* HTML Tag: pink-400 */
+        .attr { color: #22d3ee; } /* HTML Attribute: cyan-400 */
+        .num { color: #fb923c; } /* Number/Regex: orange-400 */
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div id="apostila-content" class="max-w-4xl mx-auto bg-white shadow-xl rounded-lg p-6 sm:p-10">
+
+        <!-- TÍTULO PRINCIPAL E INTRODUÇÃO -->
+        <header class="mb-8 border-b pb-4">
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">Apostila JavaScript: 10 Dias de Fundamentos</h1>
+            <p class="text-gray-600">Este guia prático foi criado para iniciantes, com 10 exercícios básicos focados na manipulação do DOM e formulários. Cada "Dia" inclui o código HTML, a explicação e o JavaScript bem comentado.</p>
+        </header>
+
+        <!-- BOTÃO DE COPIAR (para gerar o documento) -->
+        <button id="copyButton" class="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 mb-8" onclick="copyContent()">
+            Copiar Conteúdo da Apostila (Para Google Docs)
+        </button>
+
+        <!-- ÍNDICE DE NAVEGAÇÃO -->
+        <section id="indice" class="mb-10 p-6 bg-blue-50 border-l-4 border-blue-400 rounded-lg">
+            <h2 class="text-2xl font-semibold text-blue-800 mb-4">Índice da Apostila (10 Dias)</h2>
+            <ul class="space-y-2 text-gray-700">
+                <li><a href="#dia1" class="index-link hover:text-blue-600 transition duration-150">Dia 1: Capturando Dados de um Formulário (Input Text)</a></li>
+                <li><a href="#dia2" class="index-link hover:text-blue-600 transition duration-150">Dia 2: Capturando Dados de um Select (Dropdown)</a></li>
+                <li><a href="#dia3" class="index-link hover:text-blue-600 transition duration-150">Dia 3: Capturando Dados de um Button Radio</a></li>
+                <li><a href="#dia4" class="index-link hover:text-blue-600 transition duration-150">Dia 4: Inserindo Texto com innerText e innerHTML</a></li>
+                <li><a href="#dia5" class="index-link hover:text-blue-600 transition duration-150">Dia 5: Criando Máscara para CPF e Telefone</a></li>
+                <li><a href="#dia6" class="index-link hover:text-blue-600 transition duration-150">Dia 6: Adicionando/Removendo Classes CSS com JS</a></li>
+                <li><a href="#dia7" class="index-link hover:text-blue-600 transition duration-150">Dia 7: Adicionando Tags HTML Dinamicamente (Criando Elementos)</a></li>
+                <li><a href="#dia8" class="index-link hover:text-blue-600 transition duration-150">Dia 8: Criando um Relógio Digital (Horas, Minutos e Segundos)</a></li>
+                <li><a href="#dia9" class="index-link hover:text-blue-600 transition duration-150">Dia 9: Mudando Estilos: Cor de Fundo e Tamanho de Fonte</a></li>
+                <li><a href="#dia10" class="index-link hover:text-blue-600 transition duration-150">Dia 10: Manipulação do DOM (Resumo e Prática Final)</a></li>
+            </ul>
+        </section>
+
+        <!-- ÍNICIO DOS DIAS DE EXERCÍCIO -->
+
+        <!-- DIA 1: INPUT TEXT -->
+        <section id="dia1" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 1: Capturando Dados de um Formulário (Input Text)</h2>
+            <p class="mb-4 text-gray-700">O método mais comum para pegar o valor de um campo de texto é usando o ID do elemento e a propriedade <code>.value</code>.</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <input type="text" id="nomeInput" placeholder="Digite seu nome" class="p-2 border rounded-md w-full mb-4">
+                <button onclick="pegarNome()" class="bg-indigo-500 text-white p-2 rounded-md hover:bg-indigo-600 transition">Capturar Nome</button>
+                <p id="resultadoNome" class="mt-4 font-medium text-gray-800"></p>
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">id=</span><span class="str">"nomeInput"</span> <span class="attr">placeholder=</span><span class="str">"Digite seu nome"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="str">"pegarNome()"</span><span class="tag">&gt;</span>Capturar Nome<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id=</span><span class="str">"resultadoNome"</span><span class="tag">&gt;&lt;/p&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">function</span> pegarNome() {
+    <span class="cm">// 1. Pega o elemento input usando o ID.</span>
+    <span class="kw">const</span> inputElement = <span class="kw">document</span>.getElementById(<span class="str">'nomeInput'</span>);
+
+    <span class="cm">// 2. Pega o valor digitado pelo usuário (o texto dentro do campo).</span>
+    <span class="kw">const</span> nomeDigitado = inputElement.value;
+
+    <span class="cm">// 3. Pega o elemento P para exibir o resultado.</span>
+    <span class="kw">const</span> resultadoElement = <span class="kw">document</span>.getElementById(<span class="str">'resultadoNome'</span>);
+
+    <span class="cm">// 4. Insere o texto capturado no elemento P.</span>
+    resultadoElement.textContent = <span class="str">"Olá, "</span> + nomeDigitado + <span class="str">"! Seu nome foi capturado."</span>;
+
+    <span class="cm">// O método document.getElementById('ID_DO_ELEMENTO') retorna o objeto HTML.</span>
+    <span class="cm">// A propriedade .value retorna o texto atual desse objeto.</span>
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 2: SELECT HTML -->
+        <section id="dia2" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 2: Capturando Dados de um Select (Dropdown)</h2>
+            <p class="mb-4 text-gray-700">Para um elemento <code>&lt;select&gt;</code>, também usamos a propriedade <code>.value</code> para obter o valor da opção selecionada.</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <select id="frutaSelect" onchange="pegarFruta()" class="p-2 border rounded-md w-full mb-4">
+                    <option value="">Selecione uma Fruta</option>
+                    <option value="maca">Maçã</option>
+                    <option value="banana">Banana</option>
+                    <option value="laranja">Laranja</option>
+                </select>
+                <p id="resultadoFruta" class="mt-4 font-medium text-gray-800"></p>
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">id=</span><span class="str">"frutaSelect"</span> <span class="attr">onchange=</span><span class="str">"pegarFruta()"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">""</span><span class="tag">&gt;</span>Selecione uma Fruta<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">"maca"</span><span class="tag">&gt;</span>Maçã<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">"banana"</span><span class="tag">&gt;</span>Banana<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value=</span><span class="str">"laranja"</span><span class="tag">&gt;</span>Laranja<span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id=</span><span class="str">"resultadoFruta"</span><span class="tag">&gt;&lt;/p&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">function</span> pegarFruta() {
+    <span class="cm">// 1. Pega o elemento select usando o ID.</span>
+    <span class="kw">const</span> selectElement = <span class="kw">document</span>.getElementById(<span class="str">'frutaSelect'</span>);
+
+    <span class="cm">// 2. Pega o valor (value) da opção selecionada.</span>
+    <span class="cm">// O valor será 'maca', 'banana' ou 'laranja'.</span>
+    <span class="kw">const</span> frutaSelecionada = selectElement.value;
+
+    <span class="cm">// 3. Pega o texto visível da opção selecionada (o que o usuário vê).</span>
+    <span class="cm">// Isso é útil se o 'value' for um código (ex: '01') e você quiser mostrar o nome.</span>
+    <span class="kw">const</span> textoSelecionado = selectElement.options[selectElement.selectedIndex].textContent;
+
+    <span class="cm">// 4. Exibe o resultado.</span>
+    <span class="kw">document</span>.getElementById(<span class="str">'resultadoFruta'</span>).textContent = 
+        <span class="str">`Você selecionou a fruta: ${textoSelecionado} (Valor: ${frutaSelecionada})`</span>;
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 3: BUTTON RADIO -->
+        <section id="dia3" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 3: Capturando Dados de um Button Radio</h2>
+            <p class="mb-4 text-gray-700">Campos radio precisam ser iterados (percorridos) para encontrar qual deles está marcado (<code>.checked</code>).</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <div class="mb-4">
+                    <span class="font-semibold mr-4">Selecione seu Gênero:</span>
+                    <label class="mr-4"><input type="radio" name="genero" value="feminino" checked> Feminino</label>
+                    <label class="mr-4"><input type="radio" name="genero" value="masculino"> Masculino</label>
+                    <label><input type="radio" name="genero" value="outro"> Outro</label>
+                </div>
+                <button onclick="pegarGenero()" class="bg-indigo-500 text-white p-2 rounded-md hover:bg-indigo-600 transition">Capturar Gênero</button>
+                <p id="resultadoRadio" class="mt-4 font-medium text-gray-800"></p>
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">name=</span><span class="str">"genero"</span> <span class="attr">value=</span><span class="str">"feminino"</span><span class="tag">&gt;</span> Feminino
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">name=</span><span class="str">"genero"</span> <span class="attr">value=</span><span class="str">"masculino"</span><span class="tag">&gt;</span> Masculino
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"radio"</span> <span class="attr">name=</span><span class="str">"genero"</span> <span class="attr">value=</span><span class="str">"outro"</span><span class="tag">&gt;</span> Outro
+<span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="str">"pegarGenero()"</span><span class="tag">&gt;</span>Capturar Gênero<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id=</span><span class="str">"resultadoRadio"</span><span class="tag">&gt;&lt;/p&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">function</span> pegarGenero() {
+    <span class="cm">// 1. Pega TODOS os elementos input com o atributo 'name'='genero'.</span>
+    <span class="cm">// O querySelectorAll retorna uma NodeList (uma lista de elementos).</span>
+    <span class="kw">const</span> radios = <span class="kw">document</span>.querySelectorAll(<span class="str">'input[name="genero"]'</span>);
+    <span class="kw">let</span> generoSelecionado = <span class="str">'Nenhum selecionado'</span>;
+
+    <span class="cm">// 2. Itera (percorre) a lista de radios.</span>
+    radios.forEach(radio => {
+        <span class="cm">// 3. Verifica se o radio atual está marcado.</span>
+        <span class="kw">if</span> (radio.checked) {
+            <span class="cm">// Se estiver marcado, pega o seu valor.</span>
+            generoSelecionado = radio.value;
+        }
+    });
+
+    <span class="cm">// 4. Exibe o resultado.</span>
+    <span class="kw">document</span>.getElementById(<span class="str">'resultadoRadio'</span>).textContent = 
+        <span class="str">"Gênero selecionado: "</span> + generoSelecionado.toUpperCase();
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 4: innerText e innerHTML -->
+        <section id="dia4" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 4: Inserindo Texto com innerText e innerHTML</h2>
+            <p class="mb-4 text-gray-700">Estes são os dois principais métodos para alterar o conteúdo de um elemento HTML. <code>innerText</code> insere apenas texto puro; <code>innerHTML</code> insere HTML, permitindo formatar o conteúdo.</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <div id="targetElement" class="border border-dashed p-4 mb-4 bg-white">Conteúdo Original.</div>
+                <button onclick="mudarComInnerText()" class="bg-green-500 text-white p-2 rounded-md hover:bg-green-600 transition mr-2">Usar innerText (Texto Puro)</button>
+                <button onclick="mudarComInnerHTML()" class="bg-red-500 text-white p-2 rounded-md hover:bg-red-600 transition">Usar innerHTML (Com HTML)</button>
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id=</span><span class="str">"targetElement"</span><span class="tag">&gt;</span>Conteúdo Original.<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="str">"mudarComInnerText()"</span><span class="tag">&gt;</span>Usar innerText<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="str">"mudarComInnerHTML()"</span><span class="tag">&gt;</span>Usar innerHTML<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">const</span> target = <span class="kw">document</span>.getElementById(<span class="str">'targetElement'</span>);
+
+<span class="kw">function</span> mudarComInnerText() {
+    <span class="cm">// innerText ignora tags HTML e insere TUDO como texto puro.</span>
+    <span class="cm">// O texto &lt;b&gt;negrito&lt;/b&gt; aparecerá como texto normal.</span>
+    target.innerText = <span class="str">"Novo Conteúdo com &lt;b&gt;innerText&lt;/b&gt; (Não formata)"</span>;
+}
+
+<span class="kw">function</span> mudarComInnerHTML() {
+    <span class="cm">// innerHTML renderiza tags HTML. É mais poderoso, mas exige cuidado </span>
+    <span class="cm">// com segurança (evitar código malicioso).</span>
+    <span class="cm">// O texto &lt;b&gt;negrito&lt;/b&gt; será renderizado em negrito.</span>
+    target.innerHTML = <span class="str">"Novo Conteúdo com &lt;b class='text-red-500'&gt;innerHTML&lt;/b&gt; (Formata)"</span>;
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 5: MÁSCARA CPF/TELEFONE -->
+        <section id="dia5" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 5: Criando Máscara Simples para CPF e Telefone</h2>
+            <p class="mb-4 text-gray-700">Máscaras ajudam a padronizar e validar a entrada de dados. Usamos eventos como <code>oninput</code> para aplicar a formatação enquanto o usuário digita.</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <input type="text" id="cpfInput" placeholder="CPF (Ex: 000.000.000-00)" maxlength="14" oninput="aplicarMascaraCPF(this)" class="p-2 border rounded-md w-full mb-4">
+                <input type="text" id="telInput" placeholder="Telefone (Ex: (00) 00000-0000)" maxlength="15" oninput="aplicarMascaraTelefone(this)" class="p-2 border rounded-md w-full mb-4">
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">id=</span><span class="str">"cpfInput"</span> <span class="attr">maxlength=</span><span class="num">"14"</span> <span class="attr">oninput=</span><span class="str">"aplicarMascaraCPF(this)"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type=</span><span class="str">"text"</span> <span class="attr">id=</span><span class="str">"telInput"</span> <span class="attr">maxlength=</span><span class="num">"15"</span> <span class="attr">oninput=</span><span class="str">"aplicarMascaraTelefone(this)"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">function</span> aplicarMascaraCPF(input) {
+    <span class="cm">// 1. Remove tudo que não for dígito.</span>
+    <span class="kw">let</span> valor = input.value.replace(<span class="num">/\D/g</span>, <span class="str">""</span>);
+
+    <span class="cm">// 2. Aplica a máscara: 000.000.000-00</span>
+    valor = valor.replace(<span class="num">/(\d{3})(\d)/</span>, <span class="str">"$1.$2"</span>);
+    valor = valor.replace(<span class="num">/(\d{3})(\d)/</span>, <span class="str">"$1.$2"</span>);
+    valor = valor.replace(<span class="num">/(\d{3})(\d{1,2})$/</span>, <span class="str">"$1-$2"</span>);
+
+    <span class="cm">// 3. Atualiza o valor do campo.</span>
+    input.value = valor;
+}
+
+<span class="kw">function</span> aplicarMascaraTelefone(input) {
+    <span class="cm">// 1. Remove tudo que não for dígito.</span>
+    <span class="kw">let</span> valor = input.value.replace(<span class="num">/\D/g</span>, <span class="str">""</span>);
+
+    <span class="cm">// 2. Aplica a máscara (exemplo: (00) 00000-0000)</span>
+    <span class="cm">// (00) 00000-0000 (Celular com 9 dígitos)</span>
+    valor = valor.replace(<span class="num">/^(\d{2})(\d)/g</span>, <span class="str">"($1) $2"</span>);
+    valor = valor.replace(<span class="num">/(\d{4,5})(\d{4})$/</span>, <span class="str">"$1-$2"</span>);
+
+    <span class="cm">// 3. Atualiza o valor do campo.</span>
+    input.value = valor;
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 6: ADICIONAR/REMOVER CLASSES CSS -->
+        <section id="dia6" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 6: Adicionando/Removendo Classes CSS com JS</h2>
+            <p class="mb-4 text-gray-700">A propriedade <code>classList</code> oferece métodos fáceis para controlar as classes CSS de um elemento: <code>add()</code>, <code>remove()</code> e <code>toggle()</code> (que adiciona se não tiver, e remove se tiver).</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <div id="boxClass" class="w-32 h-32 bg-gray-300 flex items-center justify-center text-center rounded-lg mb-4 transition duration-300">Caixa Simples</div>
+                <button onclick="adicionarBorda()" class="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600 transition mr-2">Adicionar Borda (add)</button>
+                <button onclick="removerBorda()" class="bg-yellow-500 text-white p-2 rounded-md hover:bg-yellow-600 transition mr-2">Remover Borda (remove)</button>
+                <button onclick="alternarCor()" class="bg-purple-500 text-white p-2 rounded-md hover:bg-purple-600 transition">Alternar Cor (toggle)</button>
+            </div>
+            
+            <pre>
+<span class="cm">&lt;!-- HTML (usando Tailwind para os estilos) --&gt;</span>
+<span class="cm">&lt;!-- A classe inicial é w-32 h-32 bg-gray-300 ... --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id=</span><span class="str">"boxClass"</span> <span class="attr">class=</span><span class="str">"w-32 h-32 bg-gray-300"</span><span class="tag">&gt;</span>Caixa Simples<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">const</span> box = <span class="kw">document</span>.getElementById(<span class="str">'boxClass'</span>);
+
+<span class="kw">function</span> adicionarBorda() {
+    <span class="cm">// .add() adiciona uma ou mais classes. Aqui, adicionamos uma borda vermelha grossa.</span>
+    <span class="cm">// classes: border-4 (4px de borda), border-red-500 (cor vermelha)</span>
+    box.classList.add(<span class="str">'border-4'</span>, <span class="str">'border-red-500'</span>);
+}
+
+<span class="kw">function</span> removerBorda() {
+    <span class="cm">// .remove() remove uma ou mais classes.</span>
+    box.classList.remove(<span class="str">'border-4'</span>, <span class="str">'border-red-500'</span>);
+}
+
+<span class="kw">function</span> alternarCor() {
+    <span class="cm">// .toggle() é ótimo para botões 'ligar/desligar'.</span>
+    <span class="cm">// Ele adiciona a classe se ela não estiver presente, e a remove se estiver.</span>
+    <span class="cm">// classes: bg-gray-300 (cor original) vs bg-pink-300 (nova cor)</span>
+    box.classList.toggle(<span class="str">'bg-gray-300'</span>);
+    box.classList.toggle(<span class="str">'bg-pink-300'</span>);
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 7: ADICIONAR TAGS HTML -->
+        <section id="dia7" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 7: Adicionando Tags HTML Dinamicamente (Criando Elementos)</h2>
+            <p class="mb-4 text-gray-700">Para criar novos elementos HTML (tags) do zero, usamos <code>document.createElement()</code>. Depois, usamos <code>appendChild()</code> para inseri-los em um elemento pai.</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <div id="listaDinamica" class="border p-4 bg-white rounded-md mb-4">
+                    <h3 class="font-semibold mb-2">Itens da Lista:</h3>
+                    <!-- Novos itens serão inseridos aqui -->
+                </div>
+                <button onclick="adicionarItem()" class="bg-teal-500 text-white p-2 rounded-md hover:bg-teal-600 transition">Adicionar Novo Item</button>
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id=</span><span class="str">"listaDinamica"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h3&gt;</span>Itens da Lista:<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="str">"adicionarItem()"</span><span class="tag">&gt;</span>Adicionar Novo Item<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="cm">// Contador para dar um número único a cada item.</span>
+<span class="kw">let</span> contador = <span class="num">1</span>;
+
+<span class="kw">function</span> adicionarItem() {
+    <span class="cm">// 1. Pega o elemento pai onde o novo item será inserido.</span>
+    <span class="kw">const</span> lista = <span class="kw">document</span>.getElementById(<span class="str">'listaDinamica'</span>);
+
+    <span class="cm">// 2. Cria um novo elemento HTML, neste caso, uma tag &lt;p&gt; (parágrafo).</span>
+    <span class="kw">const</span> novoParagrafo = <span class="kw">document</span>.createElement(<span class="str">'p'</span>);
+
+    <span class="cm">// 3. Define o conteúdo do novo elemento.</span>
+    novoParagrafo.textContent = <span class="str">`Item Dinâmico #</span>${contador}<span class="str">`</span>;
+
+    <span class="cm">// 4. (Opcional) Adiciona classes CSS ao novo elemento.</span>
+    novoParagrafo.classList.add(<span class="str">'text-gray-600'</span>, <span class="str">'p-1'</span>, <span class="str">'border-b'</span>);
+
+    <span class="cm">// 5. Adiciona o novo elemento &lt;p&gt; como filho do elemento &lt;div&gt; pai.</span>
+    lista.appendChild(novoParagrafo);
+
+    contador++; <span class="cm">// Incrementa o contador para o próximo item.</span>
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 8: RELÓGIO DIGITAL -->
+        <section id="dia8" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 8: Criando um Relógio Digital (Horas, Minutos e Segundos)</h2>
+            <p class="mb-4 text-gray-700">Usamos o objeto <code>Date()</code> do JavaScript para obter a hora atual e a função <code>setInterval()</code> para atualizar a cada segundo.</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow flex justify-center">
+                <div id="relogio" class="text-6xl font-mono font-bold text-indigo-800 p-4 bg-white rounded-xl shadow-lg">00:00:00</div>
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id=</span><span class="str">"relogio"</span><span class="tag">&gt;</span><span class="num">00:00:00</span><span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">function</span> atualizarRelogio() {
+    <span class="cm">// 1. Cria um novo objeto Date, que contém a data e hora atuais.</span>
+    <span class="kw">const</span> agora = <span class="kw">new</span> Date();
+
+    <span class="cm">// 2. Extrai as horas, minutos e segundos.</span>
+    <span class="kw">let</span> horas = agora.getHours();
+    <span class="kw">let</span> minutos = agora.getMinutes();
+    <span class="kw">let</span> segundos = agora.getSeconds();
+
+    <span class="cm">// 3. Formata os números para sempre terem 2 dígitos (ex: 09, 12).</span>
+    <span class="cm">// Usamos o método .toString().padStart(2, '0').</span>
+    horas = horas.toString().padStart(<span class="num">2</span>, <span class="str">'0'</span>);
+    minutos = minutos.toString().padStart(<span class="num">2</span>, <span class="str">'0'</span>);
+    segundos = segundos.toString().padStart(<span class="num">2</span>, <span class="str">'0'</span>);
+
+    <span class="cm">// 4. Cria a string final no formato HH:MM:SS.</span>
+    <span class="kw">const</span> tempoString = <span class="str">`$</span>{horas}<span class="str">:</span>${minutos}<span class="str">:</span>${segundos}<span class="str">`</span>;
+
+    <span class="cm">// 5. Atualiza o conteúdo da div 'relogio'.</span>
+    <span class="kw">document</span>.getElementById(<span class="str">'relogio'</span>).textContent = tempoString;
+}
+
+<span class="cm">// 6. Configura a função para ser executada a cada 1000 milissegundos (1 segundo).</span>
+<span class="cm">// Isso faz o relógio ser atualizado em tempo real.</span>
+setInterval(atualizarRelogio, <span class="num">1000</span>);
+
+<span class="cm">// Executa a função imediatamente para evitar um atraso de 1 segundo ao carregar.</span>
+atualizarRelogio();
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 9: MUDAR ESTILOS -->
+        <section id="dia9" class="mb-12 border-b pb-8">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 9: Mudando Estilos: Cor de Fundo e Tamanho de Fonte</h2>
+            <p class="mb-4 text-gray-700">A propriedade <code>.style</code> permite alterar estilos CSS diretamente no JavaScript. É útil para mudanças rápidas e pontuais.</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <p id="paragrafoEstilo" class="p-4 rounded-md mb-4 transition duration-300" style="background-color: lightblue; font-size: 16px;">
+                    Este é o parágrafo de teste.
+                </p>
+                <button onclick="mudarCorFundo()" class="bg-orange-500 text-white p-2 rounded-md hover:bg-orange-600 transition mr-2">Mudar Cor de Fundo</button>
+                <button onclick="aumentarFonte()" class="bg-pink-500 text-white p-2 rounded-md hover:bg-pink-600 transition">Aumentar Fonte</button>
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id=</span><span class="str">"paragrafoEstilo"</span> <span class="attr">style=</span><span class="str">"background-color: lightblue; font-size: 16px;"</span><span class="tag">&gt;</span>
+    Este é o parágrafo de teste.
+<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="str">"mudarCorFundo()"</span><span class="tag">&gt;</span>Mudar Cor de Fundo<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="str">"aumentarFonte()"</span><span class="tag">&gt;</span>Aumentar Fonte<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">const</span> paragrafo = <span class="kw">document</span>.getElementById(<span class="str">'paragrafoEstilo'</span>);
+<span class="kw">let</span> tamanhoAtual = <span class="num">16</span>; <span class="cm">// Variável para rastrear o tamanho da fonte</span>
+
+<span class="kw">function</span> mudarCorFundo() {
+    <span class="cm">// Para alterar a cor de fundo (background-color), usamos .style.backgroundColor.</span>
+    <span class="cm">// O JS usa 'camelCase' (backgroundColor) em vez de 'kebab-case' (background-color) do CSS.</span>
+    
+    <span class="cm">// Alterna entre duas cores</span>
+    <span class="kw">if</span> (paragrafo.style.backgroundColor === <span class="str">'lightblue'</span>) {
+        paragrafo.style.backgroundColor = <span class="str">'#FFD700'</span>; <span class="cm">// Dourado</span>
+    } <span class="kw">else</span> {
+        paragrafo.style.backgroundColor = <span class="str">'lightblue'</span>; <span class="cm">// Azul claro</span>
+    }
+}
+
+<span class="kw">function</span> aumentarFonte() {
+    <span class="cm">// Aumenta o tamanho da fonte em 2 pixels a cada clique.</span>
+    tamanhoAtual += <span class="num">2</span>;
+    
+    <span class="cm">// Para alterar o tamanho da fonte (font-size), usamos .style.fontSize.</span>
+    <span class="cm">// É obrigatório incluir a unidade de medida (ex: 'px').</span>
+    paragrafo.style.fontSize = tamanhoAtual + <span class="str">'px'</span>;
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <!-- DIA 10: MANIPULAÇÃO DO DOM -->
+        <section id="dia10" class="mb-12">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-4">Dia 10: Manipulação do DOM (Resumo e Prática Final)</h2>
+            <p class="mb-4 text-gray-700">O DOM (Document Object Model) é a estrutura da página que o JS pode manipular. Este exercício resume tudo: pegar um elemento, mudar seu conteúdo, mudar seu estilo e adicionar um novo elemento.</p>
+
+            <div class="p-6 bg-gray-50 rounded-lg shadow">
+                <h3 id="tituloFinal" class="text-xl font-bold mb-4 text-gray-800">Clique no botão abaixo para manipular TUDO!</h3>
+                <div id="containerFinal" class="border-2 border-dashed p-4 min-h-[50px] bg-white rounded-lg mb-4">
+                    <!-- Elementos criados aqui -->
+                </div>
+                <button onclick="manipularTudo()" class="bg-gray-800 text-white p-3 rounded-md hover:bg-gray-700 transition w-full">Manipulação Completa do DOM</button>
+            </div>
+
+            <pre>
+<span class="cm">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;h3</span> <span class="attr">id=</span><span class="str">"tituloFinal"</span><span class="tag">&gt;</span>Clique no botão abaixo para manipular TUDO!<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id=</span><span class="str">"containerFinal"</span><span class="tag">&gt;&lt;/div&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="str">"manipularTudo()"</span><span class="tag">&gt;</span>Manipulação Completa do DOM<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;script&gt;</span>
+<span class="kw">function</span> manipularTudo() {
+    <span class="cm">// 1. Pega o elemento título</span>
+    <span class="kw">const</span> titulo = <span class="kw">document</span>.getElementById(<span class="str">'tituloFinal'</span>);
+    <span class="cm">// 2. Pega o container</span>
+    <span class="kw">const</span> container = <span class="kw">document</span>.getElementById(<span class="str">'containerFinal'</span>);
+
+    <span class="cm">// Mudar Conteúdo (Dia 4)</span>
+    titulo.textContent = <span class="str">"DOM Manipulado com Sucesso!"</span>;
+
+    <span class="cm">// Mudar Estilo (Dia 9)</span>
+    titulo.style.color = <span class="str">'#1e40af'</span>; <span class="cm">// Azul escuro</span>
+    titulo.style.textDecoration = <span class="str">'underline'</span>;
+
+    <span class="cm">// Mudar Classe (Dia 6)</span>
+    <span class="cm">// Adiciona uma sombra grande e borda verde</span>
+    container.classList.add(<span class="str">'shadow-xl'</span>, <span class="str">'border-green-500'</span>);
+
+    <span class="cm">// Criar e Adicionar Elemento (Dia 7)</span>
+    <span class="kw">const</span> novoElemento = <span class="kw">document</span>.createElement(<span class="str">'span'</span>);
+    novoElemento.innerHTML = <span class="str">' &lt;b&gt;Novo Item Adicionado!&lt;/b&gt;'</span>;
+    
+    <span class="cm">// Limpa o container antes de adicionar para não acumular</span>
+    container.innerHTML = <span class="str">''</span>;
+    
+    container.appendChild(novoElemento);
+}
+<span class="tag">&lt;/script&gt;</span>
+            </pre>
+        </section>
+
+        <footer class="mt-10 pt-4 border-t text-center text-sm text-gray-500">
+            Parabéns por completar os 10 dias! Você aprendeu os fundamentos essenciais de como o JavaScript interage com o HTML.
+        </footer>
+    </div>
+
+    <!-- Script para o botão de copiar -->
+    <script>
+        function copyContent() {
+            // Cria um textarea temporário
+            const textarea = document.createElement('textarea');
+            // Pega o conteúdo completo da apostila
+            const content = document.getElementById('apostila-content').innerText;
+            
+            textarea.value = content;
+            document.body.appendChild(textarea);
+            
+            // Seleciona o conteúdo e copia
+            textarea.select();
+            document.execCommand('copy');
+            
+            // Remove o textarea
+            document.body.removeChild(textarea);
+            
+            // Exibe uma notificação (não podemos usar alert(), então usamos DOM)
+            const button = document.getElementById('copyButton');
+            const originalText = button.textContent;
+            
+            button.textContent = '✅ Conteúdo Copiado! (Cole no Google Docs)';
+            button.classList.remove('bg-green-600');
+            button.classList.add('bg-gray-500');
+
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('bg-gray-500');
+                button.classList.add('bg-green-600');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
